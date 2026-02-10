@@ -1,21 +1,18 @@
 package com.xiaojin.fernflowerjavadecompilertool;
 
-import org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler;
-import org.jetbrains.java.decompiler.main.extern.IFernflowerLogger;
-import org.jetbrains.java.decompiler.util.InterpreterUtil;
+import com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler.DecompileResult;
+import com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler.BatchDecompileResult;
+import com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler.DecompileException;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 简单的Fernflower反编译器包装类
+ * 简单的Fernflower反编译器包装类（向后兼容版本）
+ * 为旧API提供适配层
  */
 public class SimpleDecompiler {
     
@@ -31,7 +28,7 @@ public class SimpleDecompiler {
         DEFAULT_OPTIONS.put("hes", "1");  // hide empty super invocation - 隐藏空的super()调用
         DEFAULT_OPTIONS.put("hdc", "1");  // hide empty default constructor - 隐藏空的默认构造函数
         DEFAULT_OPTIONS.put("dgs", "0");  // decompile generic signatures - 反编译泛型签名
-        DEFAULT_OPTIONS.put("ner", "1");  // assume return not throwing exceptions - 假设返回不抛出异常
+        DEFAULT_OPTIONS.put("ner", "1");  // assume return not throwing exceptions - 假设返回不抛异常
         DEFAULT_OPTIONS.put("den", "1");  // decompile enumerations - 反编译枚举
         DEFAULT_OPTIONS.put("rgn", "1");  // remove getClass() invocation - 移除getClass()调用
         DEFAULT_OPTIONS.put("lit", "0");  // output numeric literals "as-is" - 按原样输出数字字面量
@@ -78,62 +75,27 @@ public class SimpleDecompiler {
      * @return 反编译结果信息
      */
     public static DecompileResult decompile(File inputFile, File outputDir, Map<String, String> options) {
-        return decompile(inputFile, outputDir, options, null);
-    }
-    
-    /**
-     * 反编译单个文件（带自定义选项和日志记录器）
-     * @param inputFile 输入文件
-     * @param outputDir 输出目录
-     * @param options 反编译选项
-     * @param logger 日志记录器
-     * @return 反编译结果信息
-     */
-    public static DecompileResult decompile(File inputFile, File outputDir, Map<String, String> options, IFernflowerLogger logger) {
-        if (!inputFile.exists()) {
-            return new DecompileResult(false, "输入文件不存在: " + inputFile.getAbsolutePath());
-        }
-        
-        if (!outputDir.exists()) {
-            outputDir.mkdirs();
-        }
-        
-        // 使用提供的logger或创建默认logger
-        IFernflowerLogger actualLogger = logger != null ? logger : new ConsoleDecompilerLogger();
-        
         try {
-            actualLogger.writeMessage("开始反编译文件: " + inputFile.getAbsolutePath(), 
-                                    IFernflowerLogger.Severity.INFO);
-            actualLogger.writeMessage("输出目录: " + outputDir.getAbsolutePath(), 
-                                    IFernflowerLogger.Severity.INFO);
+            com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler decompiler = 
+                new com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler();
             
-            // 准备参数
-            List<String> argsList = new ArrayList<>();
-            
-            // 添加选项参数
-            for (Map.Entry<String, String> entry : options.entrySet()) {
-                argsList.add("-" + entry.getKey() + "=" + entry.getValue());
-                actualLogger.writeMessage("设置选项: " + entry.getKey() + "=" + entry.getValue(), 
-                                        IFernflowerLogger.Severity.TRACE);
+            String fileName = inputFile.getName().toLowerCase();
+            if (fileName.endsWith(".class")) {
+                com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler.DecompileResult result = 
+                    decompiler.decompileClassFile(inputFile, outputDir);
+                return new DecompileResult(result.isSuccess(), 
+                    result.isSuccess() ? "反编译成功完成" : result.getErrorMessage(),
+                    inputFile.getName(), outputDir.getAbsolutePath());
+            } else if (fileName.endsWith(".jar")) {
+                com.xiaojin.fernflowerjavadecompilertool.api.SimpleDecompiler.BatchDecompileResult batchResult = 
+                    decompiler.decompileJar(inputFile, outputDir);
+                return new DecompileResult(batchResult.isSuccess(), 
+                    batchResult.isSuccess() ? "JAR反编译成功" : batchResult.getErrorMessage(),
+                    inputFile.getName(), outputDir.getAbsolutePath());
+            } else {
+                return new DecompileResult(false, "不支持的文件类型: " + fileName);
             }
-            
-            // 添加输入文件和输出目录
-            argsList.add(inputFile.getAbsolutePath());
-            argsList.add(outputDir.getAbsolutePath());
-            
-            String[] args = argsList.toArray(new String[0]);
-            
-            // 执行反编译
-            ConsoleDecompiler.main(args);
-            
-            actualLogger.writeMessage("反编译完成: " + inputFile.getName(), 
-                                    IFernflowerLogger.Severity.INFO);
-            
-            return new DecompileResult(true, "反编译成功完成", inputFile.getName(), outputDir.getAbsolutePath());
-            
         } catch (Exception e) {
-            actualLogger.writeMessage("反编译失败: " + e.getMessage(), 
-                                    IFernflowerLogger.Severity.ERROR, e);
             return new DecompileResult(false, "反编译失败: " + e.getMessage());
         }
     }
@@ -241,21 +203,6 @@ public class SimpleDecompiler {
         public String toString() {
             return String.format("BatchDecompileResult{total=%d, success=%d, failure=%d, rate=%.2f%%}", 
                                getTotalCount(), successCount, failureCount, getSuccessRate());
-        }
-    }
-    
-    /**
-     * 控制台日志记录器
-     */
-    private static class ConsoleDecompilerLogger extends IFernflowerLogger {
-        @Override
-        public void writeMessage(String message, Severity severity) {
-            // 静默处理日志消息
-        }
-        
-        @Override
-        public void writeMessage(String message, Severity severity, Throwable t) {
-            // 静默处理带异常的日志消息
         }
     }
 }

@@ -5,123 +5,44 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b2b94733-8b66-4559-80a7-f43edaf22f70" name="更改" comment="初始">
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/checksums/md5-checksums.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/checksums/sha1-checksums.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileChanges/last-build.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/9.2.0/gc.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/244d5542-13f9-4cbb-96df-cc3ce6fe1af2/classloaderscopes993415366097133611.tmp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/561fm3fmrz4netlzsp9lum8nm/candidates.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/.globals.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/.strings.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/_.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/buildfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/classloaderscopes.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/entry.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/projectfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/7d6ea39b-97d4-4f14-b8dc-b1d830a7d6bc/work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/.globals.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/.strings.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/_.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/build.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/buildfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/classloaderscopes.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/entry.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/projectfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/a2e21178-3197-4ce3-a8b7-a09d8d6332ec/work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/b0ego57bigcavxwb9kh6mhkwx/candidates.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/configuration-cache.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/.globals.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/.strings.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/_.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/build.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/buildfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/classloaderscopes.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/entry.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/projectfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d48e9cd8-cff4-47cf-85db-8497fb634069/work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/.globals.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/.strings.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/_.work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/buildfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/classloaderscopes.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/entry.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/projectfingerprint.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/d8404b55-0fdd-4c67-b422-fbefc0aba327/work.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/fb3a9584-a546-428f-a9f0-fd0c86e55afd/classloaderscopes10525326655094850801.tmp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/configuration-cache/gc.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gradle/vcs-1/gc.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/Main.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$BatchDecompileResult.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$ConsoleDecompilerLogger.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$DecompileResult.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$BatchDecompileResult.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DecompileException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DecompileResult.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DirectoryResultSaver.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$FileBytecodeProvider.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$InternalResultSaver.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$JarResultSaver.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$SimpleLogger.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/test/com/xiaojin/fernflowerjavadecompilertool/PathSavingTest.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/classes/java/test/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompilerTest.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.tar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.zip" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/libs/Fernflower_Java_Decompiler_Tool-1.0.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/problems/problems-report.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/css/base-style.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/css/style.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/js/report.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/packages/com.xiaojin.fernflowerjavadecompilertool.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/scripts/Fernflower_Java_Decompiler_Tool" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/scripts/Fernflower_Java_Decompiler_Tool.bat" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/tmp/jar/MANIFEST.MF" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/fernflower.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/paths_config.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/recent_files.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/xiaojin/fernflowerjavadecompilertool/PathSavingTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompilerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$BatchDecompileResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$BatchDecompileResult.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$ConsoleDecompilerLogger.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$DecompileResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler$DecompileResult.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.tar" beforeDir="false" afterPath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.tar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.zip" beforeDir="false" afterPath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.zip" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/libs/Fernflower_Java_Decompiler_Tool-1.0.jar" beforeDir="false" afterPath="$PROJECT_DIR$/build/libs/Fernflower_Java_Decompiler_Tool-1.0.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/problems/problems-report.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/css/base-style.css" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/css/base-style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/js/report.js" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/js/report.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/packages/com.xiaojin.fernflowerjavadecompilertool.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/packages/com.xiaojin.fernflowerjavadecompilertool.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/scripts/Fernflower_Java_Decompiler_Tool" beforeDir="false" afterPath="$PROJECT_DIR$/build/scripts/Fernflower_Java_Decompiler_Tool" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/scripts/Fernflower_Java_Decompiler_Tool.bat" beforeDir="false" afterPath="$PROJECT_DIR$/build/scripts/Fernflower_Java_Decompiler_Tool.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/paths_config.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompiler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/xiaojin/fernflowerjavadecompilertool/PathSavingTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/xiaojin/fernflowerjavadecompilertool/PathSavingTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -301,6 +222,15 @@
       <option name="presentableId" value="Default" />
       <updated>1770645199213</updated>
     </task>
+    <task id="LOCAL-00001" summary="初始">
+      <option name="closed" value="true" />
+      <created>1770730456178</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1770730456178</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">

@@ -36,7 +36,7 @@ set APP_HOME=%DIRNAME%..
 for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 
 @rem Add default JVM options here. You can also use JAVA_OPTS and FERNFLOWER_JAVA_DECOMPILER_TOOL_OPTS to pass JVM options to this script.
-set DEFAULT_JVM_OPTS=
+set DEFAULT_JVM_OPTS="--enable-native-access=javafx.graphics" "--add-exports" "javafx.graphics/com.sun.glass.utils=ALL-UNNAMED" "--add-exports" "javafx.graphics/com.sun.marlin=ALL-UNNAMED"
 
 @rem Find java.exe
 if defined JAVA_HOME goto findJavaFromJavaHome

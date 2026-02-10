@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-02-10T13:29:49.228Z" hostname="XIAOJIN" time="0.031">
+<testsuite name="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-02-10T13:47:17.906Z" hostname="XIAOJIN" time="0.057">
   <properties/>
-  <testcase name="testGetDefaultOptions()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.009"/>
-  <testcase name="testDecompileWithNonExistentFile()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.005"/>
-  <testcase name="testBatchDecompileResultToString()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.005"/>
-  <testcase name="testDecompileResultToString()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.004"/>
-  <testcase name="testBatchDecompileWithEmptyList()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.004"/>
+  <testcase name="testGetDefaultOptions()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.01"/>
+  <testcase name="testDecompileWithNonExistentFile()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.024"/>
+  <testcase name="testBatchDecompileResultToString()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.008"/>
+  <testcase name="testDecompileResultToString()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.005"/>
+  <testcase name="testBatchDecompileWithEmptyList()" classname="com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

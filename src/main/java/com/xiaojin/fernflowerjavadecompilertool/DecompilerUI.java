@@ -772,7 +772,17 @@ public class DecompilerUI extends VBox {
         updateRecentFilesMenu(recentMenu);
         
         MenuItem exitItem = new MenuItem("退出");
-        exitItem.setOnAction(e -> System.exit(0));
+        exitItem.setOnAction(e -> {
+            // 获取主应用实例并调用强制退出
+            javafx.application.Platform.runLater(() -> {
+                // 查找主应用窗口并触发关闭
+                javafx.stage.Window window = primaryStage.getScene().getWindow();
+                if (window instanceof javafx.stage.Stage) {
+                    javafx.stage.Stage stage = (javafx.stage.Stage) window;
+                    stage.fireEvent(new javafx.stage.WindowEvent(stage, javafx.stage.WindowEvent.WINDOW_CLOSE_REQUEST));
+                }
+            });
+        });
         
         fileMenu.getItems().addAll(openItem, recentMenu, new SeparatorMenuItem(), exitItem);
         

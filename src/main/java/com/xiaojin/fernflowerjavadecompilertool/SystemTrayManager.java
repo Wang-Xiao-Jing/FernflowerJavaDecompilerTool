@@ -92,7 +92,6 @@ public class SystemTrayManager {
         MenuItem decompileItem = new MenuItem("开始反编译");
         decompileItem.addActionListener(e -> Platform.runLater(() -> {
             restoreWindow();
-            // 这里可以触发反编译操作
         }));
         popup.add(decompileItem);
         

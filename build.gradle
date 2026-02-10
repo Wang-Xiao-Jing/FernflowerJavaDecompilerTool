@@ -6,6 +6,11 @@ plugins {
 
 application {
   mainClass = 'com.xiaojin.fernflowerjavadecompilertool.JavaFXDecompilerApp'
+  applicationDefaultJvmArgs = [
+          '--enable-native-access=javafx.graphics',
+          '--add-exports', 'javafx.graphics/com.sun.glass.utils=ALL-UNNAMED',
+          '--add-exports', 'javafx.graphics/com.sun.marlin=ALL-UNNAMED'
+  ]
 }
 
 javafx {
