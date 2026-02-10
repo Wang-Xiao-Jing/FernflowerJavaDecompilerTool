@@ -1,0 +1,1 @@
+C:\Users\wang_\.gradle\caches\modules-2\files-2.1\maven.modrinth\simpleanimator\neoforge-1.21-1.2.7\869ae1188cc460679719f0a78c8bf42b691ccd3\simpleanimator-neoforge-1.21-1.2.7.jar
