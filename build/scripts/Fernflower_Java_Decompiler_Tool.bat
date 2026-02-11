@@ -70,7 +70,7 @@ goto fail
 :execute
 @rem Setup the command line
 
-set CLASSPATH=%APP_HOME%\lib\Fernflower_Java_Decompiler_Tool-1.0.jar;%APP_HOME%\lib\fernflower.jar;%APP_HOME%\lib\commons-lang3-3.14.0.jar;%APP_HOME%\lib\javafx-fxml-21.0.2-win.jar;%APP_HOME%\lib\javafx-controls-21.0.2-win.jar;%APP_HOME%\lib\javafx-graphics-21.0.2-win.jar;%APP_HOME%\lib\javafx-base-21.0.2-win.jar
+set CLASSPATH=%APP_HOME%\lib\Fernflower_Java_Decompiler_Tool-1.0.jar;%APP_HOME%\lib\fernflower.jar;%APP_HOME%\lib\commons-lang3-3.14.0.jar;%APP_HOME%\lib\logback-classic-1.4.11.jar;%APP_HOME%\lib\slf4j-api-2.0.9.jar;%APP_HOME%\lib\javafx-fxml-21.0.2-win.jar;%APP_HOME%\lib\javafx-controls-21.0.2-win.jar;%APP_HOME%\lib\logback-core-1.4.11.jar;%APP_HOME%\lib\javafx-graphics-21.0.2-win.jar;%APP_HOME%\lib\javafx-base-21.0.2-win.jar
 
 
 @rem Execute Fernflower_Java_Decompiler_Tool

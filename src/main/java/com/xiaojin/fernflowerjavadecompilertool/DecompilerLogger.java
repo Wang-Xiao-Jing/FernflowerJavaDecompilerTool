@@ -3,6 +3,9 @@ package com.xiaojin.fernflowerjavadecompilertool;
 import org.jetbrains.java.decompiler.main.extern.IFernflowerLogger;
 import javafx.application.Platform;
 import javafx.scene.control.TextArea;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -145,5 +148,114 @@ public class DecompilerLogger extends IFernflowerLogger {
         String status = success ? "成功" : "失败";
         writeMessage("操作结束: " + operation + " - " + status, 
                     success ? Severity.INFO : Severity.WARN);
+    }
+    
+    // ==================== 静态方法 - 用于标准日志记录 ====================
+    
+    private static final Logger staticLogger = LoggerFactory.getLogger(DecompilerLogger.class);
+    
+    /**
+     * 记录INFO级别日志
+     */
+    public static void info(String message) {
+        staticLogger.info(message);
+    }
+    
+    /**
+     * 记录INFO级别日志（带参数）
+     */
+    public static void info(String format, Object... args) {
+        staticLogger.info(format, args);
+    }
+    
+    /**
+     * 记录WARN级别日志
+     */
+    public static void warn(String message) {
+        staticLogger.warn(message);
+    }
+    
+    /**
+     * 记录WARN级别日志（带参数）
+     */
+    public static void warn(String format, Object... args) {
+        staticLogger.warn(format, args);
+    }
+    
+    /**
+     * 记录ERROR级别日志
+     */
+    public static void error(String message) {
+        staticLogger.error(message);
+    }
+    
+    /**
+     * 记录ERROR级别日志（带异常）
+     */
+    public static void error(String message, Throwable throwable) {
+        staticLogger.error(message, throwable);
+    }
+    
+    /**
+     * 记录ERROR级别日志（带参数）
+     */
+    public static void error(String format, Object... args) {
+        staticLogger.error(format, args);
+    }
+    
+    /**
+     * 记录DEBUG级别日志
+     */
+    public static void debug(String message) {
+        staticLogger.debug(message);
+    }
+    
+    /**
+     * 记录DEBUG级别日志（带参数）
+     */
+    public static void debug(String format, Object... args) {
+        staticLogger.debug(format, args);
+    }
+    
+    /**
+     * 性能日志记录
+     */
+    public static void performance(String operation, long durationMs) {
+        Logger perfLogger = LoggerFactory.getLogger("performance");
+        perfLogger.info("{} took {} ms", operation, durationMs);
+    }
+    
+    /**
+     * 性能日志记录（带格式化字符串）
+     */
+    public static void performance(String format, Object... args) {
+        Logger perfLogger = LoggerFactory.getLogger("performance");
+        perfLogger.info(format, args);
+    }
+    
+    /**
+     * 获取SLF4J Logger实例
+     */
+    public static Logger getLogger(Class<?> clazz) {
+        return LoggerFactory.getLogger(clazz);
+    }
+    
+    /**
+     * 检查是否启用指定日志级别
+     */
+    public static boolean isDebugEnabled() {
+        return staticLogger.isDebugEnabled();
+    }
+    
+    public static boolean isInfoEnabled() {
+        return staticLogger.isInfoEnabled();
+    }
+    
+    public static boolean isWarnEnabled() {
+        return staticLogger.isWarnEnabled();
+    }
+    
+    public static boolean isErrorEnabled() {
+        return staticLogger.isErrorEnabled();
     }
 }

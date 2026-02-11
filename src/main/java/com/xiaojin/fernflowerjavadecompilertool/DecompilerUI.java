@@ -1,5 +1,11 @@
 package com.xiaojin.fernflowerjavadecompilertool;
 
+import com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerBridge;
+import com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerBridge.DecompileResult;
+import com.xiaojin.fernflowerjavadecompilertool.SimpleDecompilerBridge.BatchDecompileResult;
+
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.LoggerContext;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -9,6 +15,7 @@ import javafx.scene.layout.*;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.util.*;
@@ -24,11 +31,11 @@ public class DecompilerUI extends VBox {
     private final ProgressBar progressBar;
     private final Label statusLabel;
     private final Button decompileButton;
-    private final CheckBox batchModeCheckBox;
     private final ListView<String> fileList;
     private final MenuBar menuBar;
     private final java.util.List<String> recentFiles;
     private final DecompilerLogger decompilerLogger;
+    private ComboBox<String> logLevelComboBox;
     
     private final Stage primaryStage;
     private List<File> selectedFiles = new ArrayList<>();
@@ -63,10 +70,8 @@ public class DecompilerUI extends VBox {
         decompileButton.setPrefSize(120, 40);
         decompileButton.setStyle("-fx-font-size: 14px;");
         
-        batchModeCheckBox = new CheckBox("批量模式");
-        
         fileList = new ListView<>();
-        fileList.setPrefHeight(100);
+        fileList.setPrefHeight(120);
         
         menuBar = new MenuBar();
         recentFiles = new ArrayList<>();
@@ -84,52 +89,127 @@ public class DecompilerUI extends VBox {
     }
     
     private void setupLayout() {
-        setPadding(new Insets(20));
-        setSpacing(15);
+        setPadding(new Insets(10));
+        setSpacing(8);
         
         // 标题
         Label titleLabel = new Label("Fernflower Java反编译工具");
-        titleLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
+        titleLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c5aa0;");
         
-        // 输入区域
-        VBox inputBox = createInputSection();
+        // 顶部操作按钮区域
+        HBox topButtonBox = createTopButtonSection();
         
-        // 选项区域
-        VBox optionsBox = createOptionsSection();
+        // 主要内容区域（使用SplitPane实现可拉伸）
+        SplitPane mainSplitPane = new SplitPane();
+        mainSplitPane.setDividerPositions(0.35); // 左侧占35%
         
-        // 控制按钮区域
-        HBox buttonBox = createButtonSection();
+        // 左侧面板
+        VBox leftPanel = createLeftPanel();
+        
+        // 右侧面板（使用垂直SplitPane实现上下可拉伸）
+        SplitPane rightSplitPane = new SplitPane();
+        rightSplitPane.setOrientation(javafx.geometry.Orientation.VERTICAL);
+        rightSplitPane.setDividerPositions(0.15, 0.75); // 输出目录15%，结果区域60%，日志区域25%
+        
+        // 输出目录区域
+        VBox outputBox = createOutputSection();
         
         // 结果显示区域
         VBox resultBox = createResultSection();
         
+        // 日志控制区域（缩小并放在底部）
+        VBox logControlBox = createCompactLogControlSection();
+        
+        rightSplitPane.getItems().addAll(outputBox, resultBox, logControlBox);
+        SplitPane.setResizableWithParent(logControlBox, Boolean.TRUE); // 日志区域可拉伸
+        
+        mainSplitPane.getItems().addAll(leftPanel, rightSplitPane);
+        
         // 状态栏
         HBox statusBox = new HBox(10, statusLabel, progressBar);
+        statusBox.setAlignment(Pos.CENTER_LEFT);
+        statusBox.setPadding(new Insets(5));
         
         // 设置事件处理器
         setupEventHandlers();
-        statusBox.setAlignment(Pos.CENTER_LEFT);
         
         getChildren().addAll(
             titleLabel,
-            inputBox,
-            optionsBox,
-            buttonBox,
-            resultBox,
+            topButtonBox,
+            mainSplitPane,
             statusBox
         );
+        
+        // 设置主分割面板的生长策略
+        VBox.setVgrow(mainSplitPane, Priority.ALWAYS);
     }
     
-    private VBox createInputSection() {
+    private VBox createLeftPanel() {
+        VBox leftPanel = new VBox(12);
+        leftPanel.setPadding(new Insets(8));
+        
+        // 文件选择区域
+        VBox fileSelectionBox = createFileSelectionSection();
+        
+        // 优化的选项区域（紧凑布局）
+        VBox optionsBox = createOptionsSection();
+        
+        leftPanel.getChildren().addAll(fileSelectionBox, optionsBox);
+        VBox.setVgrow(optionsBox, Priority.ALWAYS);
+        return leftPanel;
+    }
+    
+    private VBox createRightPanel() {
+        VBox rightPanel = new VBox(15);
+        
+        // 输出目录区域
+        VBox outputBox = createOutputSection();
+        
+        // 结果显示区域
+        VBox resultBox = createResultSection();
+        
+        // 日志控制区域
+        VBox logControlBox = createLogControlSection();
+        
+        rightPanel.getChildren().addAll(outputBox, resultBox, logControlBox);
+        return rightPanel;
+    }
+    
+    private VBox createFileSelectionSection() {
         VBox box = new VBox(10);
         box.setPadding(new Insets(10));
         box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5;");
         
-        Label inputLabel = new Label("输入文件:");
-        Button browseInputButton = new Button("浏览...");
-        browseInputButton.setOnAction(e -> browseInputFile());
-        HBox inputRow = new HBox(10, inputField, browseInputButton);
-        inputRow.setAlignment(Pos.CENTER_LEFT);
+        Label sectionLabel = new Label("文件选择:");
+        sectionLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+        
+        // 选择按钮区域
+        HBox buttonRow = new HBox(10);
+        Button selectFilesButton = new Button("选择文件");
+        selectFilesButton.setPrefSize(100, 30);
+        selectFilesButton.setOnAction(e -> selectMultipleFiles());
+        
+        Button selectFolderButton = new Button("选择文件夹");
+        selectFolderButton.setPrefSize(100, 30);
+        selectFolderButton.setOnAction(e -> selectFolder());
+        
+        buttonRow.getChildren().addAll(selectFilesButton, selectFolderButton);
+        buttonRow.setAlignment(Pos.CENTER_LEFT);
+        
+        // 已选择文件显示区域
+        Label selectedLabel = new Label("已选择的文件/文件夹:");
+        ScrollPane fileListScrollPane = new ScrollPane(fileList);
+        fileListScrollPane.setPrefHeight(150);
+        fileListScrollPane.setFitToWidth(true);
+        
+        box.getChildren().addAll(sectionLabel, buttonRow, selectedLabel, fileListScrollPane);
+        return box;
+    }
+    
+    private VBox createOutputSection() {
+        VBox box = new VBox(10);
+        box.setPadding(new Insets(10));
+        box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5;");
         
         Label outputLabel = new Label("输出目录:");
         Button browseOutputButton = new Button("浏览...");
@@ -137,110 +217,362 @@ public class DecompilerUI extends VBox {
         HBox outputRow = new HBox(10, outputField, browseOutputButton);
         outputRow.setAlignment(Pos.CENTER_LEFT);
         
-        box.getChildren().addAll(inputLabel, inputRow, outputLabel, outputRow);
+        box.getChildren().addAll(outputLabel, outputRow);
         return box;
     }
     
     private VBox createOptionsSection() {
-        VBox box = new VBox(10);
+        VBox box = new VBox(15);
         box.setPadding(new Insets(10));
         box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5;");
         
         Label optionsLabel = new Label("反编译选项:");
+        optionsLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
         
-        // 创建选项网格
-        GridPane optionsGrid = new GridPane();
-        optionsGrid.setHgap(20);
-        optionsGrid.setVgap(8);
+        // 创建选项标签页
+        TabPane tabPane = new TabPane();
+        tabPane.setPrefHeight(300);
         
-        // 常用选项
-        CheckBox rbrBox = new CheckBox("隐藏桥接方法 (rbr)");
-        rbrBox.setSelected(true);
-        rbrBox.setId("rbrBox");
+        // 基础选项标签
+        Tab basicTab = new Tab("基础选项");
+        basicTab.setClosable(false);
+        basicTab.setContent(createBasicOptionsGrid());
         
-        CheckBox rsyBox = new CheckBox("隐藏synthetic成员 (rsy)");
-        rsyBox.setSelected(false);
-        rsyBox.setId("rsyBox");
+        // 高级选项标签
+        Tab advancedTab = new Tab("高级选项");
+        advancedTab.setClosable(false);
+        advancedTab.setContent(createAdvancedOptionsGrid());
         
-        CheckBox dinBox = new CheckBox("反编译内部类 (din)");
-        dinBox.setSelected(true);
-        dinBox.setId("dinBox");
+        // 现代Java特性标签
+        Tab modernTab = new Tab("现代特性");
+        modernTab.setClosable(false);
+        modernTab.setContent(createModernOptionsGrid());
         
-        CheckBox dgsBox = new CheckBox("反编译泛型签名 (dgs)");
-        dgsBox.setSelected(false);
-        dgsBox.setId("dgsBox");
+        // 输出控制标签
+        Tab outputTab = new Tab("输出控制");
+        outputTab.setClosable(false);
+        outputTab.setContent(createCompactOutputOptionsGrid());
         
-        CheckBox dc4Box = new CheckBox("折叠1.4类引用 (dc4)");
-        dc4Box.setSelected(true);
-        dc4Box.setId("dc4Box");
+        tabPane.getTabs().addAll(basicTab, advancedTab, modernTab, outputTab);
         
-        CheckBox dasBox = new CheckBox("反编译断言 (das)");
-        dasBox.setSelected(true);
-        dasBox.setId("dasBox");
+        box.getChildren().addAll(optionsLabel, tabPane);
+        return box;
+    }
+    
+    private VBox createCompactOptionsSection() {
+        VBox box = new VBox(10);
+        box.setPadding(new Insets(8));
+        box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: #fafafa;");
         
-        CheckBox hesBox = new CheckBox("隐藏空super()调用 (hes)");
-        hesBox.setSelected(true);
-        hesBox.setId("hesBox");
+        Label optionsLabel = new Label("反编译选项:");
+        optionsLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #333333;");
         
-        CheckBox hdcBox = new CheckBox("隐藏空默认构造函数 (hdc)");
-        hdcBox.setSelected(true);
-        hdcBox.setId("hdcBox");
+        // 创建紧凑型选项标签页
+        TabPane tabPane = new TabPane();
+        tabPane.setPrefHeight(250);
+        tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         
-        // 高级选项
-        CheckBox nerBox = new CheckBox("假设返回不抛异常 (ner)");
-        nerBox.setSelected(true);
-        nerBox.setId("nerBox");
+        // 基础选项标签
+        Tab basicTab = new Tab("基础");
+        basicTab.setContent(createBasicOptionsGrid());
         
-        CheckBox denBox = new CheckBox("反编译枚举 (den)");
-        denBox.setSelected(true);
-        denBox.setId("denBox");
+        // 高级选项标签
+        Tab advancedTab = new Tab("高级");
+        advancedTab.setContent(createAdvancedOptionsGrid());
         
-        CheckBox rgnBox = new CheckBox("移除getClass()调用 (rgn)");
-        rgnBox.setSelected(true);
-        rgnBox.setId("rgnBox");
+        // 现代Java特性标签
+        Tab modernTab = new Tab("现代");
+        modernTab.setContent(createModernOptionsGrid());
         
-        CheckBox litBox = new CheckBox("原样输出数字字面量 (lit)");
-        litBox.setSelected(false);
-        litBox.setId("litBox");
+        // 输出控制标签
+        Tab outputTab = new Tab("输出");
+        outputTab.setContent(createCompactOutputOptionsGrid());
         
-        CheckBox ascBox = new CheckBox("编码非ASCII字符 (asc)");
-        ascBox.setSelected(false);
-        ascBox.setId("ascBox");
+        tabPane.getTabs().addAll(basicTab, advancedTab, modernTab, outputTab);
         
-        CheckBox btoBox = new CheckBox("int 1作boolean true (bto)");
-        btoBox.setSelected(true);
-        btoBox.setId("btoBox");
+        // 添加选项统计信息（简化版）
+        HBox statsBox = createSimpleOptionStats();
         
-        CheckBox fdiBox = new CheckBox("反内联finally结构 (fdi)");
-        fdiBox.setSelected(true);
-        fdiBox.setId("fdiBox");
+        box.getChildren().addAll(optionsLabel, tabPane, statsBox);
+        return box;
+    }
+    
+    private ScrollPane createBasicOptionsGrid() {
+        GridPane grid = new GridPane();
+        grid.setHgap(20);
+        grid.setVgap(8);
+        grid.setPadding(new Insets(10));
         
-        CheckBox renBox = new CheckBox("重命名模糊类 (ren)");
-        renBox.setSelected(false);
-        renBox.setId("renBox");
+        // 第一列
+        int row = 0;
+        grid.add(createOptionCheckBox("rbr", "隐藏桥接方法", true), 0, row++);
+        grid.add(createOptionCheckBox("rsy", "隐藏synthetic成员", false), 0, row++);
+        grid.add(createOptionCheckBox("din", "反编译内部类", true), 0, row++);
+        grid.add(createOptionCheckBox("dc4", "折叠1.4类引用", true), 0, row++);
+        grid.add(createOptionCheckBox("das", "反编译断言", true), 0, row++);
+        grid.add(createOptionCheckBox("den", "反编译枚举", true), 0, row++);
         
-        optionsGrid.add(rbrBox, 0, 0);
-        optionsGrid.add(rsyBox, 1, 0);
-        optionsGrid.add(dinBox, 0, 1);
-        optionsGrid.add(dgsBox, 1, 1);
-        optionsGrid.add(dc4Box, 0, 2);
-        optionsGrid.add(dasBox, 1, 2);
-        optionsGrid.add(hesBox, 0, 3);
-        optionsGrid.add(hdcBox, 1, 3);
-        optionsGrid.add(nerBox, 0, 4);
-        optionsGrid.add(denBox, 1, 4);
-        optionsGrid.add(rgnBox, 0, 5);
-        optionsGrid.add(litBox, 1, 5);
-        optionsGrid.add(ascBox, 0, 6);
-        optionsGrid.add(btoBox, 1, 6);
-        optionsGrid.add(fdiBox, 0, 7);
-        optionsGrid.add(renBox, 1, 7);
+        // 第二列
+        row = 0;
+        grid.add(createOptionCheckBox("hes", "隐藏空super()调用", true), 1, row++);
+        grid.add(createOptionCheckBox("hdc", "隐藏空默认构造函数", true), 1, row++);
+        grid.add(createOptionCheckBox("rgn", "移除getClass()调用", true), 1, row++);
+        grid.add(createOptionCheckBox("ner", "假设返回不抛异常", true), 1, row++);
+        grid.add(createOptionCheckBox("rer", "移除空异常范围", true), 1, row++);
+        grid.add(createOptionCheckBox("fdi", "反内联finally结构", true), 1, row++);
         
-        box.getChildren().addAll(optionsLabel, optionsGrid, batchModeCheckBox);
+        ScrollPane scrollPane = new ScrollPane(grid);
+        scrollPane.setFitToWidth(true);
+        return scrollPane;
+    }
+    
+    private ScrollPane createAdvancedOptionsGrid() {
+        GridPane grid = new GridPane();
+        grid.setHgap(20);
+        grid.setVgap(8);
+        grid.setPadding(new Insets(10));
+        
+        int row = 0;
+        grid.add(createOptionCheckBox("dgs", "反编译泛型签名", false), 0, row++);
+        grid.add(createOptionCheckBox("lit", "原样输出数字字面量", false), 0, row++);
+        grid.add(createOptionCheckBox("asc", "编码非ASCII字符", false), 0, row++);
+        grid.add(createOptionCheckBox("bto", "int 1作boolean true", true), 0, row++);
+        grid.add(createOptionCheckBox("nns", "允许未设置的synthetic属性", false), 0, row++);
+        grid.add(createOptionCheckBox("uto", "将无名类型视为Object", true), 0, row++);
+        
+        grid.add(createOptionCheckBox("udv", "重构变量名", true), 1, row++);
+        grid.add(createOptionCheckBox("ump", "重构参数名", true), 1, row++);
+        grid.add(createOptionCheckBox("inn", "检查@NotNull注解", true), 1, row++);
+        grid.add(createOptionCheckBox("cci", "检查AutoCloseable", true), 1, row++);
+        grid.add(createOptionCheckBox("ren", "重命名模糊类", false), 1, row++);
+        grid.add(createOptionCheckBox("mpm", "最大处理时间", false), 1, row++);
+        
+        ScrollPane scrollPane = new ScrollPane(grid);
+        scrollPane.setFitToWidth(true);
+        return scrollPane;
+    }
+    
+    private ScrollPane createModernOptionsGrid() {
+        GridPane grid = new GridPane();
+        grid.setHgap(20);
+        grid.setVgap(8);
+        grid.setPadding(new Insets(10));
+        
+        int row = 0;
+        grid.add(createOptionCheckBox("lac", "将lambda反编译为匿名类", false), 0, row++);
+        grid.add(createOptionCheckBox("isl", "内联简单lambda", true), 0, row++);
+        grid.add(createOptionCheckBox("crp", "使用record模式", false), 0, row++);
+        grid.add(createOptionCheckBox("ucrc", "隐藏不必要的record构造函数", true), 0, row++);
+        grid.add(createOptionCheckBox("cps", "使用带模式的switch", false), 0, row++);
+        
+        grid.add(createOptionCheckBox("nls", "换行符", false), 1, row++);
+        grid.add(createOptionCheckBox("ind", "缩进字符串", true), 1, row++);
+        grid.add(createOptionCheckBox("log", "日志级别", true), 1, row++);
+        grid.add(createOptionCheckBox("iec", "包含整个类路径", false), 1, row++);
+        
+        ScrollPane scrollPane = new ScrollPane(grid);
+        scrollPane.setFitToWidth(true);
+        return scrollPane;
+    }
+    
+    private ScrollPane createCompactOutputOptionsGrid() {
+        GridPane grid = new GridPane();
+        grid.setHgap(15);
+        grid.setVgap(8);
+        grid.setPadding(new Insets(8));
+        
+        int row = 0;
+        grid.add(createCompactOptionCheckBox("jvn", "变量名覆盖", false), 0, row);
+        grid.add(createCompactOptionCheckBox("jpr", "参数名", false), 1, row++);
+        
+        // 简化的说明文本
+        Label noteLabel = new Label("提示：部分选项需特定输入格式");
+        noteLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #888888;");
+        grid.add(noteLabel, 0, row++, 2, 1);
+        
+        ScrollPane scrollPane = new ScrollPane(grid);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefViewportHeight(80);
+        return scrollPane;
+    }
+    
+    /**
+     * 创建分隔符
+     */
+    private Pane createSeparator() {
+        Pane separator = new Pane();
+        separator.setPrefWidth(20);
+        separator.setMaxWidth(20);
+        return separator;
+    }
+    
+    private CheckBox createOptionCheckBox(String optionId, String labelText, boolean defaultValue) {
+        CheckBox checkBox = new CheckBox(labelText + " (" + optionId + ")");
+        checkBox.setSelected(defaultValue);
+        checkBox.setId(optionId + "Box");
+        
+        // 添加鼠标悬停提示（如果有描述的话）
+        String description = SimpleDecompilerBridge.getOptionDescription(optionId);
+        if (description != null && !description.isEmpty()) {
+            Tooltip tooltip = new Tooltip(description);
+            Tooltip.install(checkBox, tooltip);
+        }
+        
+        return checkBox;
+    }
+    
+    /**
+     * 创建紧凑型选项复选框
+     */
+    private CheckBox createCompactOptionCheckBox(String optionId, String labelText, boolean defaultValue) {
+        CheckBox checkBox = new CheckBox(labelText);
+        checkBox.setSelected(defaultValue);
+        checkBox.setId(optionId + "Box");
+        checkBox.setStyle("-fx-font-size: 12px;");
+        
+        // 添加鼠标悬停提示（包含完整描述）
+        String description = SimpleDecompilerBridge.getOptionDescription(optionId);
+        if (description != null && !description.isEmpty()) {
+            Tooltip tooltip = new Tooltip(optionId + ": " + description);
+            tooltip.setStyle("-fx-font-size: 12px; -fx-wrap-text: true; -fx-max-width: 300;");
+            Tooltip.install(checkBox, tooltip);
+        }
+        
+        return checkBox;
+    }
+    
+    /**
+     * 创建简化的选项统计信息
+     */
+    private HBox createSimpleOptionStats() {
+        HBox statsBox = new HBox(15);
+        statsBox.setAlignment(Pos.CENTER_RIGHT);
+        statsBox.setPadding(new Insets(5, 0, 0, 0));
+        
+        Map<String, Map<String, String>> allOptionInfo = SimpleDecompilerBridge.getAllOptionInfo();
+        int totalOptions = allOptionInfo.size();
+        long enabledByDefault = allOptionInfo.values().stream()
+            .mapToLong(info -> "1".equals(info.get("value")) ? 1 : 0)
+            .sum();
+        
+        Label statsLabel = new Label(String.format("选项: %d/%d", enabledByDefault, totalOptions));
+        statsLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #666666;");
+        
+        statsBox.getChildren().add(statsLabel);
+        return statsBox;
+    }
+    
+    /**
+     * 创建选项信息显示区域
+     */
+    private VBox createOptionInfoSection() {
+        VBox box = new VBox(10);
+        box.setPadding(new Insets(10));
+        box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: #f0f8ff;");
+        
+        Label infoLabel = new Label("选项信息:");
+        infoLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2c5aa0;");
+        
+        // 显示选项统计信息
+        Map<String, Map<String, String>> allOptionInfo = SimpleDecompilerBridge.getAllOptionInfo();
+        int totalOptions = allOptionInfo.size();
+        long enabledByDefault = allOptionInfo.values().stream()
+            .mapToLong(info -> "1".equals(info.get("value")) ? 1 : 0)
+            .sum();
+        
+        Label statsLabel = new Label(
+            String.format("总计选项: %d 个 | 默认启用: %d 个 | 默认禁用: %d 个", 
+                         totalOptions, enabledByDefault, totalOptions - enabledByDefault));
+        statsLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666;");
+        
+        // 添加刷新按钮
+        Button refreshInfoButton = new Button("刷新选项信息");
+        refreshInfoButton.setPrefSize(120, 30);
+        refreshInfoButton.setOnAction(e -> refreshOptionInfo(box));
+        
+        HBox buttonBox = new HBox(refreshInfoButton);
+        buttonBox.setAlignment(Pos.CENTER_LEFT);
+        
+        box.getChildren().addAll(infoLabel, statsLabel, buttonBox);
+        return box;
+    }
+    
+    /**
+     * 刷新选项信息显示
+     */
+    private void refreshOptionInfo(VBox infoBox) {
+        // 清除旧的信息
+        infoBox.getChildren().removeIf(node -> node instanceof Label && 
+            ((Label) node).getText().startsWith("总计选项:"));
+        
+        // 重新计算并显示
+        Map<String, Map<String, String>> allOptionInfo = SimpleDecompilerBridge.getAllOptionInfo();
+        int totalOptions = allOptionInfo.size();
+        long enabledByDefault = allOptionInfo.values().stream()
+            .mapToLong(info -> "1".equals(info.get("value")) ? 1 : 0)
+            .sum();
+        
+        Label statsLabel = new Label(
+            String.format("总计选项: %d 个 | 默认启用: %d 个 | 默认禁用: %d 个", 
+                         totalOptions, enabledByDefault, totalOptions - enabledByDefault));
+        statsLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666;");
+        
+        // 插入到适当位置
+        infoBox.getChildren().add(1, statsLabel);
+        
+        resultArea.appendText(String.format("选项信息已刷新: %d个选项，%d个默认启用\n", 
+                                          totalOptions, enabledByDefault));
+    }
+    
+    private HBox createTopButtonSection() {
+        HBox box = new HBox(15);
+        box.setAlignment(Pos.CENTER_LEFT);
+        box.setPadding(new Insets(10));
+        box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: #f5f5f5;");
+        
+        Label actionsLabel = new Label("操作:");
+        actionsLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+        
+        // 主要操作按钮
+        decompileButton.setPrefSize(120, 40);
+        decompileButton.setStyle("-fx-font-size: 14px;");
+        
+        Button previewButton = new Button("预览文件");
+        previewButton.setPrefSize(100, 40);
+        previewButton.setOnAction(e -> previewSelectedFile());
+        
+        Button exportButton = new Button("导出结果");
+        exportButton.setPrefSize(100, 40);
+        exportButton.setOnAction(e -> exportResults());
+        
+        // 辅助操作按钮
+        Button clearResultButton = new Button("清空结果");
+        clearResultButton.setPrefSize(100, 40);
+        clearResultButton.setOnAction(e -> resultArea.clear());
+        
+        Button clearLogButton = new Button("清空日志");
+        clearLogButton.setPrefSize(100, 40);
+        clearLogButton.setOnAction(e -> {
+            if (decompilerLogger != null) {
+                decompilerLogger.clearLogFile();
+                resultArea.appendText("日志文件已清除\n");
+            }
+        });
+        
+        box.getChildren().addAll(
+            actionsLabel,
+            decompileButton,
+            previewButton,
+            exportButton,
+            createSeparator(),
+            clearResultButton,
+            clearLogButton
+        );
         return box;
     }
     
     private HBox createButtonSection() {
+        // 这个方法现在不再使用，但保留以防万一
         HBox box = new HBox(15);
         box.setAlignment(Pos.CENTER);
         box.setPadding(new Insets(10));
@@ -284,75 +616,163 @@ public class DecompilerUI extends VBox {
         return box;
     }
     
+    private VBox createLogControlSection() {
+        VBox box = new VBox(10);
+        box.setPadding(new Insets(10));
+        box.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: #f8f8f8;");
+        
+        Label logControlLabel = new Label("日志控制:");
+        logControlLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+        
+        // 日志级别控制
+        HBox levelControlBox = new HBox(10);
+        levelControlBox.setAlignment(Pos.CENTER_LEFT);
+        
+        Label levelLabel = new Label("日志级别:");
+        logLevelComboBox = new ComboBox<>();
+        logLevelComboBox.getItems().addAll("DEBUG", "INFO", "WARN", "ERROR");
+        logLevelComboBox.setValue("INFO");
+        logLevelComboBox.setPrefWidth(100);
+        logLevelComboBox.setOnAction(e -> changeLogLevel(logLevelComboBox.getValue()));
+        
+        levelControlBox.getChildren().addAll(levelLabel, logLevelComboBox);
+        
+        // 日志操作按钮
+        HBox logActionBox = new HBox(10);
+        logActionBox.setAlignment(Pos.CENTER_LEFT);
+        
+        Button clearLogDisplayButton = new Button("清空显示");
+        clearLogDisplayButton.setPrefSize(100, 30);
+        clearLogDisplayButton.setOnAction(e -> resultArea.clear());
+        
+        Button exportLogFileButton = new Button("导出日志");
+        exportLogFileButton.setPrefSize(100, 30);
+        exportLogFileButton.setOnAction(e -> exportLogFile());
+        
+        Button showLogPathButton = new Button("日志位置");
+        showLogPathButton.setPrefSize(100, 30);
+        showLogPathButton.setOnAction(e -> showLogPath());
+        
+        logActionBox.getChildren().addAll(clearLogDisplayButton, exportLogFileButton, showLogPathButton);
+        
+        box.getChildren().addAll(logControlLabel, levelControlBox, logActionBox);
+        return box;
+    }
+    
+    private VBox createCompactLogControlSection() {
+        VBox box = new VBox(8);
+        box.setPadding(new Insets(8));
+        box.setStyle("-fx-border-color: #dddddd; -fx-border-radius: 3; -fx-background-color: #f5f5f5;");
+        
+        Label logControlLabel = new Label("日志控制");
+        logControlLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #444444;");
+        
+        // 紧凑型日志控制
+        HBox controlBox = new HBox(8);
+        controlBox.setAlignment(Pos.CENTER_LEFT);
+        
+        // 日志级别下拉框（更小）
+        logLevelComboBox = new ComboBox<>();
+        logLevelComboBox.getItems().addAll("DEBUG", "INFO", "WARN", "ERROR");
+        logLevelComboBox.setValue("INFO");
+        logLevelComboBox.setPrefWidth(80);
+        logLevelComboBox.setStyle("-fx-font-size: 11px;");
+        logLevelComboBox.setOnAction(e -> changeLogLevel(logLevelComboBox.getValue()));
+        
+        // 紧凑型按钮
+        Button clearBtn = new Button("清空");
+        clearBtn.setPrefSize(60, 25);
+        clearBtn.setStyle("-fx-font-size: 11px;");
+        clearBtn.setOnAction(e -> resultArea.clear());
+        
+        Button exportBtn = new Button("导出");
+        exportBtn.setPrefSize(60, 25);
+        exportBtn.setStyle("-fx-font-size: 11px;");
+        exportBtn.setOnAction(e -> exportLogFile());
+        
+        controlBox.getChildren().addAll(
+            new Label("级别:"), logLevelComboBox,
+            new Pane(), // 分隔空间
+            clearBtn, exportBtn
+        );
+        HBox.setHgrow(new Pane(), Priority.ALWAYS);
+        
+        box.getChildren().addAll(logControlLabel, controlBox);
+        return box;
+    }
+    
+    /**
+     * 改变日志级别
+     */
+    private void changeLogLevel(String levelStr) {
+        try {
+            Level level = Level.valueOf(levelStr);
+            LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();
+            ch.qos.logback.classic.Logger rootLogger = loggerContext.getLogger("ROOT");
+            rootLogger.setLevel(level);
+            
+            DecompilerLogger.info("日志级别已切换到: {}", levelStr);
+            resultArea.appendText(String.format("日志级别已切换到: %s\n", levelStr));
+        } catch (Exception e) {
+            DecompilerLogger.error("切换日志级别失败: {}", e.getMessage());
+            resultArea.appendText(String.format("切换日志级别失败: %s\n", e.getMessage()));
+        }
+    }
+    
+    /**
+     * 导出日志文件
+     */
+    private void exportLogFile() {
+        try {
+            String logFilePath = decompilerLogger.getLogFilePath();
+            File logFile = new File(logFilePath);
+            
+            if (!logFile.exists()) {
+                showAlert("导出失败", "日志文件不存在");
+                return;
+            }
+            
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("导出日志文件");
+            fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("日志文件", "*.txt")
+            );
+            fileChooser.setInitialFileName("decompiler_log_" + 
+                java.time.LocalDateTime.now().format(
+                    java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".txt");
+            
+            File exportFile = fileChooser.showSaveDialog(primaryStage);
+            if (exportFile != null) {
+                java.nio.file.Files.copy(logFile.toPath(), exportFile.toPath(), 
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                DecompilerLogger.info("日志文件已导出到: {}", exportFile.getAbsolutePath());
+                resultArea.appendText(String.format("日志文件已导出到: %s\n", exportFile.getAbsolutePath()));
+            }
+        } catch (Exception e) {
+            DecompilerLogger.error("导出日志文件失败: {}", e.getMessage());
+            showAlert("导出失败", "无法导出日志文件: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * 显示日志文件位置
+     */
+    private void showLogPath() {
+        String logFilePath = decompilerLogger.getLogFilePath();
+        resultArea.appendText(String.format("当前日志文件位置: %s\n", logFilePath));
+        
+        // 同时显示其他日志文件
+        resultArea.appendText("其他日志文件:\n");
+        resultArea.appendText("  - 应用日志: logs/application.log\n");
+        resultArea.appendText("  - 错误日志: logs/error.log\n");
+        resultArea.appendText("  - 性能日志: logs/performance.log\n");
+    }
+    
     private void setupEventHandlers() {
         // 反编译按钮
         decompileButton.setOnAction(e -> startDecompilation());
-        
-        // 批量模式切换
-        batchModeCheckBox.setOnAction(e -> toggleBatchMode());
     }
     
-    private void browseInputFile() {
-        if (batchModeCheckBox.isSelected()) {
-            // 批量模式：显示选择对话框让用户选择文件或文件夹
-            showBatchSelectionDialog();
-        } else {
-            // 单文件模式：显示文件选择对话框
-            FileChooser fileChooser = new FileChooser();
-            fileChooser.setTitle("选择要反编译的文件");
-            fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Java文件和压缩包", "*.class", "*.jar", "*.zip"),
-                new FileChooser.ExtensionFilter("Java文件", "*.class", "*.jar"),
-                new FileChooser.ExtensionFilter("压缩文件", "*.zip", "*.jar"),
-                new FileChooser.ExtensionFilter("所有文件", "*.*")
-            );
-            
-            File selectedFile = fileChooser.showOpenDialog(primaryStage);
-            if (selectedFile != null) {
-                selectedFiles = new ArrayList<>();
-                selectedFiles.add(selectedFile);
-                inputField.setText(selectedFile.getAbsolutePath());
-                
-                // 保存文件的父目录作为下次的初始目录
-                lastInputPath = selectedFile.getParent();
-                savePaths();
-            }
-        }
-    }
-    
-    /**
-     * 批量选择对话框 - 支持选择文件或文件夹
-     */
-    private void showBatchSelectionDialog() {
-        // 创建自定义对话框
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("批量选择");
-        dialog.setHeaderText("请选择要反编译的文件或文件夹");
-        
-        // 创建按钮
-        ButtonType selectFilesBtn = new ButtonType("选择文件", ButtonBar.ButtonData.OK_DONE);
-        ButtonType selectFolderBtn = new ButtonType("选择文件夹", ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancelBtn = new ButtonType("取消", ButtonBar.ButtonData.CANCEL_CLOSE);
-        
-        dialog.getDialogPane().getButtonTypes().addAll(selectFilesBtn, selectFolderBtn, cancelBtn);
-        
-        // 显示对话框
-        Optional<ButtonType> result = dialog.showAndWait();
-        
-        if (result.isPresent()) {
-            if (result.get() == selectFilesBtn) {
-                // 选择多个文件
-                selectMultipleFiles();
-            } else if (result.get() == selectFolderBtn) {
-                // 选择文件夹
-                selectFolder();
-            }
-        }
-    }
-    
-    /**
-     * 选择多个文件
-     */
     private void selectMultipleFiles() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("选择要反编译的文件");
@@ -367,7 +787,6 @@ public class DecompilerUI extends VBox {
         if (files != null && !files.isEmpty()) {
             selectedFiles = new ArrayList<>(files);
             updateFileListDisplay();
-            inputField.setText(selectedFiles.size() + " 个文件已选择");
             
             // 保存第一个文件的父目录作为下次的初始目录
             lastInputPath = files.get(0).getParent();
@@ -375,9 +794,6 @@ public class DecompilerUI extends VBox {
         }
     }
     
-    /**
-     * 选择文件夹
-     */
     private void selectFolder() {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         directoryChooser.setTitle("选择包含要反编译文件的文件夹");
@@ -390,22 +806,30 @@ public class DecompilerUI extends VBox {
         
         File selectedDirectory = directoryChooser.showDialog(primaryStage);
         if (selectedDirectory != null) {
+            resultArea.appendText(String.format("选择了文件夹: %s\n", selectedDirectory.getAbsolutePath()));
+            
             // 递归收集文件夹中的所有有效文件
             List<File> files = collectValidFiles(selectedDirectory);
+            resultArea.appendText(String.format("找到 %d 个有效文件\n", files.size()));
+            
             if (!files.isEmpty()) {
                 selectedFiles = files;
                 updateFileListDisplay();
-                inputField.setText(selectedDirectory.getAbsolutePath() + " (文件夹，共" + files.size() + "个文件)");
                 
                 // 保存选择的目录作为下次的初始目录
                 lastInputPath = selectedDirectory.getAbsolutePath();
                 savePaths();
+                
+                resultArea.appendText(String.format("成功加载 %d 个文件\n", files.size()));
             } else {
                 showAlert("无有效文件", "选定的文件夹中没有找到.class、.jar或.zip文件");
+                resultArea.appendText("未找到有效文件\n");
             }
+        } else {
+            resultArea.appendText("取消了文件夹选择\n");
         }
     }
-    
+
     private void browseOutputDirectory() {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         directoryChooser.setTitle("选择输出目录");
@@ -416,16 +840,7 @@ public class DecompilerUI extends VBox {
         }
     }
     
-    private void toggleBatchMode() {
-        selectedFiles.clear();
-        inputField.clear();
-        fileList.getItems().clear();
-        if (batchModeCheckBox.isSelected()) {
-            inputField.setPromptText("点击浏览选择多个文件");
-        } else {
-            inputField.setPromptText("选择要反编译的.class或.jar文件");
-        }
-    }
+    // 批量模式已移除，文件选择默认支持多选
     
     private void updateFileListDisplay() {
         fileList.getItems().clear();
@@ -461,47 +876,32 @@ public class DecompilerUI extends VBox {
             try {
                 Map<String, String> options = getSelectedOptions();
                 
-                if (batchModeCheckBox.isSelected()) {
-                    // 批量反编译，显示具体进度
-                    int totalFiles = selectedFiles.size();
-                    int processedFiles = 0;
-                    List<SimpleDecompiler.DecompileResult> results = new ArrayList<>();
-                    int successCount = 0;
-                    int failureCount = 0;
+                // 使用SimpleDecompilerBridge的批量反编译功能
+                if (selectedFiles.size() > 1) {
+                    // 调用桥接类的批量反编译方法
+                    SimpleDecompilerBridge.BatchDecompileResult batchResult = 
+                        SimpleDecompilerBridge.batchDecompile(selectedFiles, outputDir, options);
                     
+                    // 显示进度和结果
+                    int totalFiles = selectedFiles.size();
                     for (int i = 0; i < totalFiles; i++) {
-                        File file = selectedFiles.get(i);
+                        SimpleDecompilerBridge.DecompileResult result = batchResult.getResults().get(i);
                         final int currentIndex = i + 1;
+                        final String fileName = selectedFiles.get(i).getName();
                         
-                        // 更新进度
                         javafx.application.Platform.runLater(() -> {
                             double progress = (double) currentIndex / totalFiles;
                             progressBar.setProgress(progress);
                             statusLabel.setText(String.format("正在反编译 (%d/%d): %s", 
-                                currentIndex, totalFiles, file.getName()));
-                        });
-                        
-                        // 执行单个文件反编译
-                        SimpleDecompiler.DecompileResult result = 
-                            SimpleDecompiler.decompile(file, outputDir, options);
-                        results.add(result);
-                        
-                        if (result.isSuccess()) {
-                            successCount++;
-                        } else {
-                            failureCount++;
-                        }
-                        
-                        processedFiles++;
-                        
-                        // 显示每个文件的结果
-                        javafx.application.Platform.runLater(() -> {
+                                currentIndex, totalFiles, fileName));
+                            
                             if (result.isSuccess()) {
                                 resultArea.appendText(String.format("✓ [%d/%d] %s - 成功\n", 
-                                    currentIndex, totalFiles, file.getName()));
+                                    currentIndex, totalFiles, fileName));
                             } else {
                                 resultArea.appendText(String.format("✗ [%d/%d] %s - 失败: %s\n", 
-                                    currentIndex, totalFiles, file.getName(), result.getMessage()));
+                                    currentIndex, totalFiles, fileName, 
+                                    result.getMessage() != null ? result.getMessage() : "未知错误"));
                             }
                         });
                         
@@ -514,10 +914,6 @@ public class DecompilerUI extends VBox {
                         }
                     }
                     
-                    // 显示最终结果
-                    SimpleDecompiler.BatchDecompileResult batchResult = 
-                        new SimpleDecompiler.BatchDecompileResult(results, successCount, failureCount);
-                    
                     javafx.application.Platform.runLater(() -> {
                         displayBatchSummary(batchResult);
                         updateRecentFilesAfterDecompile();
@@ -529,8 +925,8 @@ public class DecompilerUI extends VBox {
                         statusLabel.setText("正在反编译: " + selectedFiles.get(0).getName());
                     });
                     
-                    SimpleDecompiler.DecompileResult result = 
-                        SimpleDecompiler.decompile(selectedFiles.get(0), outputDir, options);
+                    DecompileResult result = 
+                        SimpleDecompilerBridge.decompile(selectedFiles.get(0), outputDir, options);
                     
                     javafx.application.Platform.runLater(() -> {
                         displaySingleResult(result);
@@ -549,50 +945,107 @@ public class DecompilerUI extends VBox {
     }
     
     private Map<String, String> getSelectedOptions() {
-        Map<String, String> options = SimpleDecompiler.getDefaultOptions();
+        Map<String, String> options = SimpleDecompilerBridge.getDefaultOptions();
         
-        // 获取所有选项复选框的状态
-        VBox optionsBox = (VBox) getChildren().get(2); // 选项区域是第3个子元素
-        GridPane optionsGrid = (GridPane) optionsBox.getChildren().get(1); // GridPane是选项区域的第二个子元素
+        // 通过遍历所有标签页中的选项来获取设置
+        collectOptionsFromTabs(options);
         
-        // 遍历GridPane中的所有CheckBox
-        for (javafx.scene.Node node : optionsGrid.getChildren()) {
-            if (node instanceof CheckBox) {
-                CheckBox checkBox = (CheckBox) node;
-                String id = checkBox.getId();
-                if (id != null && id.length() >= 3) {
-                    String optionKey = id.substring(0, 3); // 提取前3个字符作为选项键
-                    options.put(optionKey, checkBox.isSelected() ? "1" : "0");
-                }
-            }
-        }
-        
-        // 特殊处理一些默认值不同的选项
-        // rsy默认应该是0
-        if (!options.containsKey("rsy")) {
-            options.put("rsy", "0");
-        }
-        // dgs默认应该是0
-        if (!options.containsKey("dgs")) {
-            options.put("dgs", "0");
-        }
-        // ren默认应该是0
-        if (!options.containsKey("ren")) {
-            options.put("ren", "0");
-        }
-        // lit默认应该是0
-        if (!options.containsKey("lit")) {
-            options.put("lit", "0");
-        }
-        // asc默认应该是0
-        if (!options.containsKey("asc")) {
-            options.put("asc", "0");
-        }
+        // 确保所有必需的默认选项都被设置
+        ensureDefaultOptions(options);
         
         return options;
     }
     
-    private void displaySingleResult(SimpleDecompiler.DecompileResult result) {
+    /**
+     * 从所有标签页中收集选项设置
+     */
+    private void collectOptionsFromTabs(Map<String, String> options) {
+        // 遍历所有子节点寻找TabPane
+        for (javafx.scene.Node child : getChildren()) {
+            if (child instanceof HBox) {
+                HBox hbox = (HBox) child;
+                for (javafx.scene.Node hboxChild : hbox.getChildren()) {
+                    if (hboxChild instanceof VBox) {
+                        collectOptionsFromVBox((VBox) hboxChild, options);
+                    }
+                }
+            }
+        }
+    }
+    
+    /**
+     * 从VBox容器中收集选项
+     */
+    private void collectOptionsFromVBox(VBox vbox, Map<String, String> options) {
+        for (javafx.scene.Node node : vbox.getChildren()) {
+            if (node instanceof TabPane) {
+                collectOptionsFromTabPane((TabPane) node, options);
+            } else if (node instanceof VBox) {
+                collectOptionsFromVBox((VBox) node, options);
+            }
+        }
+    }
+    
+    /**
+     * 从TabPane中收集选项
+     */
+    private void collectOptionsFromTabPane(TabPane tabPane, Map<String, String> options) {
+        for (Tab tab : tabPane.getTabs()) {
+            if (tab.getContent() instanceof ScrollPane) {
+                ScrollPane scrollPane = (ScrollPane) tab.getContent();
+                if (scrollPane.getContent() instanceof GridPane) {
+                    collectOptionsFromGridPane((GridPane) scrollPane.getContent(), options);
+                }
+            }
+        }
+    }
+    
+    /**
+     * 从GridPane中收集选项
+     */
+    private void collectOptionsFromGridPane(GridPane gridPane, Map<String, String> options) {
+        for (javafx.scene.Node node : gridPane.getChildren()) {
+            if (node instanceof CheckBox) {
+                CheckBox checkBox = (CheckBox) node;
+                String id = checkBox.getId();
+                if (id != null && id.endsWith("Box")) {
+                    String optionKey = id.substring(0, id.length() - 3); // 移除"Box"后缀
+                    options.put(optionKey, checkBox.isSelected() ? "1" : "0");
+                }
+            }
+        }
+    }
+    
+    /**
+     * 确保所有默认选项都被正确设置
+     */
+    private void ensureDefaultOptions(Map<String, String> options) {
+        // 定义需要特殊处理的默认值
+        Map<String, String> specialDefaults = new HashMap<>();
+        specialDefaults.put("rsy", "0");  // 隐藏synthetic成员
+        specialDefaults.put("dgs", "0");  // 反编译泛型签名
+        specialDefaults.put("ren", "0");  // 重命名模糊类
+        specialDefaults.put("lit", "0");  // 原样输出数字字面量
+        specialDefaults.put("asc", "0");  // 编码非ASCII字符
+        specialDefaults.put("nns", "0");  // 允许未设置的synthetic属性
+        specialDefaults.put("mpm", "0");  // 最大处理时间
+        specialDefaults.put("lac", "0");  // 将lambda反编译为匿名类
+        specialDefaults.put("nls", "0");  // 换行符
+        specialDefaults.put("crp", "0");  // 使用record模式
+        specialDefaults.put("cps", "0");  // 使用带模式的switch
+        specialDefaults.put("iec", "0");  // 包含整个类路径
+        specialDefaults.put("jvn", "0");  // 覆盖局部变量名
+        specialDefaults.put("jpr", "0");  // 包含参数名
+        
+        // 确保这些选项都有正确的默认值
+        for (Map.Entry<String, String> entry : specialDefaults.entrySet()) {
+            if (!options.containsKey(entry.getKey())) {
+                options.put(entry.getKey(), entry.getValue());
+            }
+        }
+    }
+    
+    private void displaySingleResult(DecompileResult result) {
         if (result.isSuccess()) {
             resultArea.appendText("✓ 成功反编译: " + result.getFileName() + "\n");
             resultArea.appendText("  输出路径: " + result.getOutputPath() + "\n");
@@ -601,13 +1054,13 @@ public class DecompilerUI extends VBox {
         }
     }
     
-    private void displayBatchResult(SimpleDecompiler.BatchDecompileResult result) {
+    private void displayBatchResult(BatchDecompileResult result) {
         resultArea.appendText(String.format("批量反编译完成: %d 成功, %d 失败 (%.2f%% 成功率)\n", 
                                           result.getSuccessCount(), 
                                           result.getFailureCount(), 
                                           result.getSuccessRate()));
         
-        for (SimpleDecompiler.DecompileResult singleResult : result.getResults()) {
+        for (DecompileResult singleResult : result.getResults()) {
             if (singleResult.isSuccess()) {
                 resultArea.appendText("✓ " + singleResult.getFileName() + "\n");
             } else {
@@ -616,7 +1069,7 @@ public class DecompilerUI extends VBox {
         }
     }
     
-    private void displayBatchSummary(SimpleDecompiler.BatchDecompileResult result) {
+    private void displayBatchSummary(BatchDecompileResult result) {
         resultArea.appendText("\n" + "=".repeat(50) + "\n");
         resultArea.appendText("批量反编译总结\n");
         resultArea.appendText("=".repeat(50) + "\n");
@@ -710,16 +1163,11 @@ public class DecompilerUI extends VBox {
         }
         
         if (!validFiles.isEmpty()) {
+            selectedFiles = validFiles;
+            updateFileListDisplay();
             if (validFiles.size() == 1) {
-                // 单文件模式
-                batchModeCheckBox.setSelected(false);
-                selectedFiles = validFiles;
                 inputField.setText(validFiles.get(0).getAbsolutePath());
             } else {
-                // 批量模式
-                batchModeCheckBox.setSelected(true);
-                selectedFiles = validFiles;
-                updateFileListDisplay();
                 inputField.setText(validFiles.size() + " 个文件已拖入");
             }
             resultArea.appendText("已拖入 " + validFiles.size() + " 个有效文件\n");
@@ -738,19 +1186,31 @@ public class DecompilerUI extends VBox {
      */
     private List<File> collectValidFiles(File directory) {
         List<File> validFiles = new ArrayList<>();
+        resultArea.appendText(String.format("扫描目录: %s\n", directory.getAbsolutePath()));
+        
         if (directory.exists() && directory.isDirectory()) {
             File[] files = directory.listFiles();
             if (files != null) {
+                resultArea.appendText(String.format("  发现 %d 个项目\n", files.length));
                 for (File file : files) {
                     if (file.isDirectory()) {
+                        resultArea.appendText(String.format("  进入子目录: %s\n", file.getName()));
                         // 递归处理子文件夹
                         validFiles.addAll(collectValidFiles(file));
-                    } else if (isValidJavaOrZipFile(file)) {
-                        // 添加有效文件
-                        validFiles.add(file);
+                    } else {
+                        boolean isValid = isValidJavaOrZipFile(file);
+                        resultArea.appendText(String.format("  检查文件: %s -> %s\n", file.getName(), isValid ? "有效" : "无效"));
+                        if (isValid) {
+                            // 添加有效文件
+                            validFiles.add(file);
+                        }
                     }
                 }
+            } else {
+                resultArea.appendText("  无法列出目录内容\n");
             }
+        } else {
+            resultArea.appendText(String.format("  目录不存在或不是目录: %s\n", directory.exists() ? "不是目录" : "不存在"));
         }
         return validFiles;
     }
@@ -766,7 +1226,10 @@ public class DecompilerUI extends VBox {
     private void setupMenuBar() {
         Menu fileMenu = new Menu("文件");
         MenuItem openItem = new MenuItem("打开文件...");
-        openItem.setOnAction(e -> browseInputFile());
+        openItem.setOnAction(e -> {
+            // 使用新的文件选择方法
+            selectMultipleFiles();
+        });
         
         Menu recentMenu = new Menu("最近文件");
         updateRecentFilesMenu(recentMenu);
@@ -815,7 +1278,7 @@ public class DecompilerUI extends VBox {
             selectedFiles = new ArrayList<>();
             selectedFiles.add(file);
             inputField.setText(filePath);
-            batchModeCheckBox.setSelected(false);
+            updateFileListDisplay();
             resultArea.appendText("已加载最近文件: " + filePath + "\n");
         } else {
             recentFiles.remove(filePath);
