@@ -2,6 +2,8 @@
 
 一个基于Fernflower引擎的图形化Java字节码反编译工具，提供友好的用户界面和强大的反编译功能。
 
+> Fernflower是第一个真正可用的Java高级编程语言分析反编译器，由JetBrains开发并集成到IntelliJ IDEA中。
+
 ## 特性
 
 ### 🎯 核心功能
@@ -125,26 +127,55 @@ logger.debug("调试信息");
 
 ## 配置选项说明
 
-工具提供了丰富的反编译配置选项，主要包括：
+工具严格遵循Fernflower官方参数规范，提供完整的反编译配置选项，按功能分类：
 
-### 基础选项
-- `rbr` - 隐藏桥接方法
-- `rsy` - 隐藏synthetic类成员
+### 基础选项 (IFernflowerPreferences标准)
+- `rbr` - 移除桥接方法
+- `rsy` - 移除synthetic成员
 - `din` - 反编译内部类
 - `dgs` - 反编译泛型签名
-
-### 代码优化
-- `hes` - 隐藏空的super()调用
-- `hdc` - 隐藏空的默认构造函数
-- `ner` - 假设返回不抛出异常
 - `den` - 反编译枚举类型
 
 ### 格式化选项
-- `lit` - 原样输出数字字面量
-- `asc` - 编码非ASCII字符
-- `bto` - 将int 1解释为boolean true
+- `lit` - 字面量原样输出
+- `asc` - ASCII字符串字符
+- `bto` - boolean true为1
 
-完整的选项说明可以在应用界面中查看每个选项的详细中文描述。
+### 调试选项
+- `udv` - 使用调试变量名
+- `ump` - 使用方法参数
+
+### Lambda和现代特性
+- `lac` - Lambda转匿名类
+- `isl` - 内联简单lambda
+- `crp` - 使用record模式
+- `cps` - 使用带模式的switch
+
+完整的选项说明请参考[Fernflower官方文档](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine)和应用界面中的详细中文描述。
+
+## 🛠️ 配置管理功能
+
+### 自动配置保存
+- **路径记忆**：自动保存输入输出目录路径
+- **选项持久化**：保存所有反编译选项的状态
+- **库文件管理**：保存外部依赖库文件列表
+- **最近文件追踪**：记录最近使用的文件历史
+
+### 手动配置操作
+通过菜单栏"配置"选项可以进行：
+- **保存配置** - 立即保存当前所有设置
+- **重置配置** - 恢复所有配置到默认值
+- **删除配置文件** - 彻底清除所有配置文件
+- **重新加载配置** - 从文件重新加载配置
+
+### 配置文件说明
+系统会自动生成以下配置文件：
+- `paths_config.properties` - 路径配置
+- `options_config.properties` - 选项配置
+- `libraries_config.properties` - 库文件配置
+- `recent_files.txt` - 最近文件列表
+
+详细配置管理说明请参考 [CONFIGURATION_MANAGEMENT.md](CONFIGURATION_MANAGEMENT.md)
 
 ## 开发指南
 
@@ -157,6 +188,7 @@ src/
 │   │       ├── api/       # 核心反编译API
 │   │       ├── DecompilerUI.java      # 主界面
 │   │       ├── DecompilerLogger.java  # 日志系统
+│   │       ├── ConfigManager.java     # 配置管理器
 │   │       └── SimpleDecompilerBridge.java  # API桥接
 │   └── resources/         # 资源文件
 │       └── logback.xml    # 日志配置
@@ -182,9 +214,9 @@ public class MyComponent {
 ```
 
 ### 添加新的反编译选项
-1. 在`SimpleDecompilerBridge`中添加选项定义
-2. 在UI中添加对应的CheckBox控件
-3. 更新`getSelectedOptions()`方法
+1. 在`SimpleDecompilerBridge.initializeAllOptions()`方法中添加选项定义
+2. 在UI中相应标签页添加对应的CheckBox控件
+3. 选项会自动被选项管理系统处理
 
 ## 故障排除
 
@@ -227,9 +259,13 @@ A: 对于大型JAR文件，反编译过程可能需要较长时间，请耐心�
 
 本项目基于MIT许可证发布。
 
+Fernflower引擎基于[Apache License Version 2.0](http://www.apache.org/licenses/LICENSE-2.0)许可证。
+
 ## 致谢
 
-- [Fernflower](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine) - 反编译引擎
+- [Fernflower](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine) - 反编译引擎（最初由[Stiver](https://blog.jetbrains.com/idea/2024/11/in-memory-of-stiver)开发）
 - [SLF4J](http://www.slf4j.org/) - 日志门面
 - [Logback](https://logback.qos.ch/) - 日志实现
 - [JavaFX](https://openjfx.io/) - 界面框架
+
+特别感谢JetBrains团队对Fernflower的持续维护和支持。

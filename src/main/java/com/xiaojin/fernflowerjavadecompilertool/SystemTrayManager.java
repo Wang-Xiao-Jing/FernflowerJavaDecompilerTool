@@ -106,6 +106,21 @@ public class SystemTrayManager {
     }
     
     /**
+     * 加载托盘图标
+     */
+    private Image loadTrayIcon() {
+        try {
+            java.net.URL iconUrl = getClass().getResource("/icon.png");
+            if (iconUrl != null) {
+                return Toolkit.getDefaultToolkit().createImage(iconUrl);
+            }
+            return Toolkit.getDefaultToolkit().getImage("icon.png");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+    
+    /**
      * 创建默认图标
      */
     private Image createDefaultImage() {

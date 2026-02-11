@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.xiaojin.fernflowerjavadecompilertool.PathSavingTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-02-10T14:54:27.388Z" hostname="XIAOJIN" time="0.011">
-  <properties/>
-  <testcase name="testPathPropertiesFileCreation()" classname="com.xiaojin.fernflowerjavadecompilertool.PathSavingTest" time="0.006"/>
-  <testcase name="testPathInitialization()" classname="com.xiaojin.fernflowerjavadecompilertool.PathSavingTest" time="0.004"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
