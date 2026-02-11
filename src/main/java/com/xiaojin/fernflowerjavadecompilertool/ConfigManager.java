@@ -44,20 +44,24 @@ public class ConfigManager {
      * 加载所有配置
      */
     public void loadAllConfig() {
+        System.out.println("开始加载所有配置...");
         loadPaths();
         loadOptions();
         loadLibraryFiles();
         loadRecentFiles();
+        System.out.println("配置加载完成");
     }
     
     /**
      * 保存所有配置
      */
     public void saveAllConfig() {
+        System.out.println("开始保存所有配置...");
         savePaths();
         saveOptions();
         saveLibraryFiles();
         saveRecentFiles();
+        System.out.println("配置保存完成");
     }
     
     // ==================== 路径配置管理 ====================

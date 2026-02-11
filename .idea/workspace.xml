@@ -4,57 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b2b94733-8b66-4559-80a7-f43edaf22f70" name="更改" comment="初始4">
-      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/executionHistory/executionHistory.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LOGGING_GUIDE.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/JavaFXDecompilerApp.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$BatchDecompileResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$BatchDecompileResult.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DecompileException.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DecompileException.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DecompileResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DecompileResult.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DirectoryResultSaver.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$DirectoryResultSaver.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$FileBytecodeProvider.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$FileBytecodeProvider.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$InternalResultSaver.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$InternalResultSaver.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$JarResultSaver.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$JarResultSaver.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$SimpleLogger.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler$SimpleLogger.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/test/com/xiaojin/fernflowerjavadecompilertool/PathSavingTest.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.tar" beforeDir="false" afterPath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.tar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.zip" beforeDir="false" afterPath="$PROJECT_DIR$/build/distributions/Fernflower_Java_Decompiler_Tool-1.0.zip" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/libs/Fernflower_Java_Decompiler_Tool-1.0.jar" beforeDir="false" afterPath="$PROJECT_DIR$/build/libs/Fernflower_Java_Decompiler_Tool-1.0.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/packages/com.xiaojin.fernflowerjavadecompilertool.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/packages/com.xiaojin.fernflowerjavadecompilertool.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-com.xiaojin.fernflowerjavadecompilertool.PathSavingTest.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/paths_config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/paths_config.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recent_files.txt" beforeDir="false" afterPath="$PROJECT_DIR$/recent_files.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerLogger.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/DecompilerUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/LogUtil.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompilerBridge.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SimpleDecompilerBridge.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/SystemTrayManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/api/MultiFileFolderChooser.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/xiaojin/fernflowerjavadecompilertool/api/SimpleDecompiler.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/xiaojin/fernflowerjavadecompilertool/PathSavingTest.java" beforeDir="false" />
-    </list>
+    <list default="true" id="b2b94733-8b66-4559-80a7-f43edaf22f70" name="更改" comment="初始5" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -111,6 +61,7 @@
     <setting file="jar://C:/Program Files/Eclipse Adoptium/jdk-21.0.9.10-hotspot/lib/src.zip!/java.desktop/javax/swing/JFileChooser.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.github.steos.jnafilechooser/jnafilechooser-api/1.1.2/3dd828c847022551ef8886b275ac76ad3126386f/jnafilechooser-api-1.1.2.jar!/jnafilechooser/api/JnaFileChooser.class" root0="SKIP_INSPECTION" />
     <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.github.steos.jnafilechooser/jnafilechooser-api/1.1.2/3dd828c847022551ef8886b275ac76ad3126386f/jnafilechooser-api-1.1.2.jar!/jnafilechooser/api/WindowsFileChooser.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$PROJECT_DIR$/lib/fernflower.jar!/org/jetbrains/java/decompiler/main/extern/IResultSaver.class" root0="SKIP_INSPECTION" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
@@ -257,7 +208,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770805333670</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="初始5">
+      <option name="closed" value="true" />
+      <created>1770813745999</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1770813745999</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -275,7 +234,8 @@
     <MESSAGE value="初始" />
     <MESSAGE value="初始2" />
     <MESSAGE value="初始3" />
-    <option name="LAST_COMMIT_MESSAGE" value="初始3" />
+    <MESSAGE value="初始5" />
+    <option name="LAST_COMMIT_MESSAGE" value="初始5" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

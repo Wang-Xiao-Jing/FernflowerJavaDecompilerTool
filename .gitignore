@@ -25,3 +25,7 @@ Thumbs.db
 *.temp
 /decompiler_log.txt
 /src/test/
+/logs/
+/build/
+/.gradle/
+/.idea/

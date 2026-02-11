@@ -1005,6 +1005,125 @@ public class DecompilerUI extends VBox {
     private void setupEventHandlers() {
         // 反编译按钮
         decompileButton.setOnAction(e -> startDecompilation());
+        
+        // 添加自动保存配置的事件监听器
+        addAutoSaveListeners();
+    }
+    
+    /**
+     * 添加自动保存配置的事件监听器
+     */
+    private void addAutoSaveListeners() {
+        // 监听选项变化并自动保存
+        addOptionChangeListeners();
+        
+        // 监听窗口关闭事件
+        primaryStage.setOnCloseRequest(e -> {
+            saveAllConfig();
+        });
+    }
+    
+    /**
+     * 为选项控件添加变化监听器
+     */
+    private void addOptionChangeListeners() {
+        // 遍历所有子节点，为选项控件添加监听器
+        for (javafx.scene.Node child : getChildren()) {
+            if (child instanceof HBox) {
+                HBox hbox = (HBox) child;
+                for (javafx.scene.Node hboxChild : hbox.getChildren()) {
+                    if (hboxChild instanceof VBox) {
+                        addListenersToVBox((VBox) hboxChild);
+                    }
+                }
+            }
+        }
+    }
+    
+    /**
+     * 为VBox中的控件添加监听器
+     */
+    private void addListenersToVBox(VBox vbox) {
+        for (javafx.scene.Node node : vbox.getChildren()) {
+            if (node instanceof TabPane) {
+                addListenersToTabPane((TabPane) node);
+            } else if (node instanceof VBox) {
+                addListenersToVBox((VBox) node);
+            }
+        }
+    }
+    
+    /**
+     * 为TabPane中的控件添加监听器
+     */
+    private void addListenersToTabPane(TabPane tabPane) {
+        for (Tab tab : tabPane.getTabs()) {
+            if (tab.getContent() instanceof ScrollPane) {
+                ScrollPane scrollPane = (ScrollPane) tab.getContent();
+                if (scrollPane.getContent() instanceof GridPane) {
+                    addListenersToGridPane((GridPane) scrollPane.getContent());
+                }
+            }
+        }
+    }
+    
+    /**
+     * 为GridPane中的选项控件添加监听器
+     */
+    private void addListenersToGridPane(GridPane gridPane) {
+        for (javafx.scene.Node node : gridPane.getChildren()) {
+            if (node instanceof CheckBox) {
+                CheckBox checkBox = (CheckBox) node;
+                // 添加选中状态变化监听器
+                checkBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                    scheduleAutoSave();
+                });
+            } else if (node instanceof HBox) {
+                addListenersToHBox((HBox) node);
+            }
+        }
+    }
+    
+    /**
+     * 为HBox中的特殊控件添加监听器
+     */
+    private void addListenersToHBox(HBox hBox) {
+        for (javafx.scene.Node node : hBox.getChildren()) {
+            if (node instanceof ComboBox) {
+                ComboBox<?> combo = (ComboBox<?>) node;
+                combo.valueProperty().addListener((obs, oldVal, newVal) -> {
+                    scheduleAutoSave();
+                });
+            } else if (node instanceof TextField) {
+                TextField textField = (TextField) node;
+                textField.textProperty().addListener((obs, oldVal, newVal) -> {
+                    scheduleAutoSave();
+                });
+            }
+        }
+    }
+    
+    // 自动保存调度相关
+    private java.util.Timer autoSaveTimer;
+    private static final int AUTO_SAVE_DELAY = 2000; // 2秒延迟
+    
+    /**
+     * 调度自动保存
+     */
+    private void scheduleAutoSave() {
+        if (autoSaveTimer != null) {
+            autoSaveTimer.cancel();
+        }
+        
+        autoSaveTimer = new java.util.Timer();
+        autoSaveTimer.schedule(new java.util.TimerTask() {
+            @Override
+            public void run() {
+                javafx.application.Platform.runLater(() -> {
+                    saveAllConfig();
+                });
+            }
+        }, AUTO_SAVE_DELAY);
     }
     
     private void selectMultipleFiles() {
@@ -1757,24 +1876,30 @@ public class DecompilerUI extends VBox {
      * 从配置初始化UI状态
      */
     private void initializeUIFromConfig() {
-        // 初始化选项状态
-        initializeOptionsFromConfig();
-        
-        // 初始化库文件显示
-        updateLibraryListDisplay();
-        
-        // 初始化最近文件菜单
-        if (menuBar.getMenus().size() > 0) {
-            Menu fileMenu = menuBar.getMenus().get(0);
-            if (fileMenu.getItems().size() > 1) {
-                MenuItem recentItem = fileMenu.getItems().get(1);
-                if (recentItem instanceof Menu) {
-                    updateRecentFilesMenu((Menu) recentItem);
+        try {
+            // 初始化选项状态
+            initializeOptionsFromConfig();
+            
+            // 初始化库文件显示
+            updateLibraryListDisplay();
+            
+            // 初始化最近文件菜单
+            if (menuBar.getMenus().size() > 0) {
+                Menu fileMenu = menuBar.getMenus().get(0);
+                if (fileMenu.getItems().size() > 1) {
+                    MenuItem recentItem = fileMenu.getItems().get(1);
+                    if (recentItem instanceof Menu) {
+                        updateRecentFilesMenu((Menu) recentItem);
+                    }
                 }
             }
+            
+            resultArea.appendText("UI状态已根据配置初始化\n");
+        } catch (Exception e) {
+            resultArea.appendText("初始化UI配置时出错: " + e.getMessage() + "\n");
+            System.err.println("初始化UI配置失败: " + e.getMessage());
+            e.printStackTrace();
         }
-        
-        resultArea.appendText("UI状态已根据配置初始化\n");
     }
     
     /**
