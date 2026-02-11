@@ -80,18 +80,12 @@ public class DecompilerLogger extends IFernflowerLogger {
 	}
 
 	private String getSeverityString(Severity severity) {
-		switch (severity) {
-			case TRACE:
-				return "TRACE";
-			case INFO:
-				return "INFO";
-			case WARN:
-				return "WARN";
-			case ERROR:
-				return "ERROR";
-			default:
-				return "UNKNOWN";
-		}
+		return switch (severity) {
+			case TRACE -> "TRACE";
+			case INFO -> "INFO";
+			case WARN -> "WARN";
+			case ERROR -> "ERROR";
+		};
 	}
 
 	private void writeToConsole(String message) {

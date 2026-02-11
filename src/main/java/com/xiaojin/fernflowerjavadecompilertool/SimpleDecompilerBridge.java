@@ -30,7 +30,6 @@ public class SimpleDecompilerBridge {
      */
     public record OptionDefinition(String id, String defaultValue, String description, String category) {
 
-
     }
 
 	// Fernflower官方参数常量 - 严格按照IFernflowerPreferences定义
