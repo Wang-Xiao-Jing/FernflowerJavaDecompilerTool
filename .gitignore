@@ -26,3 +26,5 @@ Thumbs.db
 decompiler_log.txt
 src/test/
 logs/
+/build/
+/.gradle/
