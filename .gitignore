@@ -23,9 +23,6 @@ Thumbs.db
 # 其他临时文件
 *.tmp
 *.temp
-/decompiler_log.txt
-/src/test/
-/logs/
-/build/
-/.gradle/
-/.idea/
+decompiler_log.txt
+src/test/
+logs/
